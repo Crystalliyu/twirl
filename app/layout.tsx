@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
-import { Bagel_Fat_One, Geist } from "next/font/google";
+import { Bodoni_Moda, Courier_Prime, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
 });
 
-const bagel = Bagel_Fat_One({
-  variable: "--font-bagel",
+const pinyon = Pinyon_Script({
+  variable: "--font-pinyon",
   subsets: ["latin"],
   weight: "400",
 });
 
+const courier = Courier_Prime({
+  variable: "--font-courier",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
 
 export const metadata: Metadata = {
   title: "twirl",
@@ -23,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${bagel.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${pinyon.variable} ${courier.variable} h-full antialiased`}
     >
       {/* Browser extensions such as Grammarly add attributes to <body>
           before React loads; this silences that one harmless mismatch. */}

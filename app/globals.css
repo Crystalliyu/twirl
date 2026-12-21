@@ -1,49 +1,59 @@
 @import "tailwindcss";
 
-/* twirl: the expressive layer of the "Yuqing Li" design system,
-   in a soft, cream-based look. Light only, on purpose. */
+/* twirl: forest + pink stripes, cream paper, Didone caps, a script accent,
+   typewriter details, stamp frames. Light only, on purpose. */
 :root {
   color-scheme: light;
-  --background: #fbf6ee; /* cream */
-  --card: #fffdf9;
-  --foreground: #2b2420;
-  --muted: #8a7f76;
-  --border: #e6dbcd;
-  --berry: #a23b5a;
-  --forest: #1f3d2e;
-  --blush: #f4c7ce;
+  --cream: #f6f0e4;
+  --paper: #fbf7ef;
+  --forest: #1f4d35;
+  --forest-deep: #163a28;
+  --pink: #ebb7c3;
+  --pink-soft: #f5d9df;
+  --navy: #1e3557;
+  --ink: #1f2a24;
+  --muted: #5f6b63;
 
-  /* one soft pastel per dance style */
-  --kpop: #f9d5dc;
-  --jazz: #f7e7b4;
-  --hiphop: #d6e5cf;
-  --choreo: #e3ddf3;
-  --heels: #f8d9c4;
-  --chinese: #d3e6ec;
+  /* one soft tone per dance style, used inside the stamp */
+  --kpop: #f5d9df;
+  --jazz: #f3e6c4;
+  --hiphop: #d9e6d6;
+  --choreo: #e2dcee;
+  --heels: #f4dccd;
+  --chinese: #d5e3e6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-berry: var(--berry);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
   --color-forest: var(--forest);
-  --color-blush: var(--blush);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-bagel);
+  --color-forest-deep: var(--forest-deep);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-display: var(--font-bodoni);
+  --font-script: var(--font-pinyon);
+  --font-mono: var(--font-courier);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-courier), "Courier New", monospace;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--berry);
+  outline: 2px solid var(--forest);
   outline-offset: 3px;
-  border-radius: 999px;
+}
+
+/* Vertical candy stripes */
+.stripes-forest {
+  background: repeating-linear-gradient(90deg, var(--forest) 0 22px, var(--pink) 22px 44px);
+}
+.stripes-cream {
+  background: repeating-linear-gradient(90deg, var(--paper) 0 18px, var(--pink) 18px 36px);
 }
