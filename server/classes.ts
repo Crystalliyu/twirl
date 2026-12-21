@@ -41,3 +41,36 @@ export async function nextDateWithClasses(from: string) {
       .sort()[0] ?? null
   );
 }
+
+/** How many classes match the filters on each of the given dates */
+export async function countByDate(
+  dates: string[],
+  filters: Omit<ClassFilters, "date">,
+) {
+  const counts: Record<string, number> = {};
+  for (const date of dates) {
+    counts[date] = (await listClasses({ ...filters, date })).length;
+  }
+  return counts;
+}
+
+/** Totals for the header: how many upcoming classes and studios we cover */
+export async function getCatalogStats() {
+  const all = await getAllClasses();
+  return {
+    classes: all.length,
+    studios: new Set(all.map((c) => c.studioId)).size,
+  };
+}
+
+/** The next class that starts after the given moment (studio local time) */
+export async function getNextClass(date: string, time: string) {
+  const all = await getAllClasses();
+  return (
+    all
+      .filter((c) => c.date > date || (c.date === date && c.startTime > time))
+      .sort((a, b) =>
+        (a.date + a.startTime).localeCompare(b.date + b.startTime),
+      )[0] ?? null
+  );
+}

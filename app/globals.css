@@ -1,49 +1,38 @@
 @import "tailwindcss";
 
-/* Tokens from the "Yuqing Li" design system: core + expressive layer */
+/* twirl: the expressive layer of the "Yuqing Li" design system,
+   in a soft, cream-based look. Light only, on purpose. */
 :root {
-  --background: #fbfaf7;
-  --foreground: #26221f;
-  --muted: #78716c;
-  --border: #e7e2dc;
-  --surface: #f2ede7;
+  color-scheme: light;
+  --background: #fbf6ee; /* cream */
+  --card: #fffdf9;
+  --foreground: #2b2420;
+  --muted: #8a7f76;
+  --border: #e6dbcd;
   --berry: #a23b5a;
-  --on-berry: #fbfaf7;
   --forest: #1f3d2e;
-  --on-forest: #fbfaf7;
   --blush: #f4c7ce;
-  --on-blush: #1f3d2e;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1b1917;
-    --foreground: #f3efea;
-    --muted: #a8a29e;
-    --border: #34302c;
-    --surface: #2a2623;
-    --berry: #e58aa5;
-    --on-berry: #1b1917;
-    --forest: #2f5a43;
-    --on-forest: #f3efea;
-  }
+  /* one soft pastel per dance style */
+  --kpop: #f9d5dc;
+  --jazz: #f7e7b4;
+  --hiphop: #d6e5cf;
+  --choreo: #e3ddf3;
+  --heels: #f8d9c4;
+  --chinese: #d3e6ec;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-surface: var(--surface);
   --color-berry: var(--berry);
-  --color-on-berry: var(--on-berry);
   --color-forest: var(--forest);
-  --color-on-forest: var(--on-forest);
   --color-blush: var(--blush);
-  --color-on-blush: var(--on-blush);
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-bagel);
-  --font-mono: var(--font-courier);
 }
 
 body {
@@ -56,14 +45,5 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--berry);
   outline-offset: 3px;
-  border-radius: 6px;
-}
-
-/* Candy stripes: forest and blush, 8px wide at a 16px pitch */
-.candy-stripe {
-  background: repeating-linear-gradient(
-    90deg,
-    var(--forest) 0 8px,
-    var(--blush) 8px 16px
-  );
+  border-radius: 999px;
 }
