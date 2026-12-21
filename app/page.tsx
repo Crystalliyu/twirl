@@ -1,69 +1,117 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import { io } from "next/cache";
+import ClassCard from "@/components/ClassCard";
+import DayStrip from "@/components/DayStrip";
+import FilterChips from "@/components/FilterChips";
+import { getStudios, listClasses, nextDateWithClasses } from "@/server/classes";
+import { STYLES, type Style } from "@/server/types";
+import { isDate, longDate, todayInBayArea, weekFrom } from "@/lib/date";
 
-export default function Home() {
+type Search = { date?: string; style?: string; studio?: string };
+
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10 sm:py-14">
+      <header>
+        <h1 className="font-display text-6xl leading-none text-forest sm:text-7xl">
+          twirl
+        </h1>
+        <p className="mt-3 text-lg text-muted">
+          转圈圈 · Today&apos;s dance classes across Bay Area studios, in one
+          place.
+        </p>
+      </header>
+
+      {/* Reading the URL and today's date makes this part dynamic, so it
+          streams in inside Suspense while the header renders right away. */}
+      <Suspense fallback={<p className="mt-10 text-muted">Loading classes…</p>}>
+        <Schedule searchParams={searchParams as Promise<Search>} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function Schedule({ searchParams }: { searchParams: Promise<Search> }) {
+  const params = await searchParams;
+  // "Today" changes over time, so it must be read at request time,
+  // not baked in when the page is prerendered at build.
+  await io();
+  const today = todayInBayArea();
+  const date = isDate(params.date) ? params.date : today;
+  const style = STYLES.includes(params.style as Style)
+    ? (params.style as Style)
+    : undefined;
+  const studios = getStudios();
+  const studioId = studios.some((s) => s.id === params.studio)
+    ? params.studio
+    : undefined;
+
+  const classes = await listClasses({ date, style, studioId });
+  const nextDate = classes.length ? null : await nextDateWithClasses(date);
+
+  const href = (next: Partial<Search>) => {
+    const merged = { date, style, studio: studioId, ...next };
+    const qs = new URLSearchParams(
+      Object.entries(merged).filter(([, v]) => v) as [string, string][],
+    );
+    return `/?${qs}`;
+  };
+
+  const studioById = new Map(studios.map((s) => [s.id, s]));
+
+  return (
+    <section className="mt-10 space-y-6">
+      <DayStrip
+        days={weekFrom(today)}
+        selected={date}
+        today={today}
+        hrefFor={(d) => href({ date: d })}
+      />
+
+      <div className="space-y-3">
+        <FilterChips
+          label="Style"
+          options={STYLES.map((s) => ({ value: s, label: s }))}
+          selected={style}
+          hrefFor={(v) => href({ style: v as Style | undefined })}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <FilterChips
+          label="Studio"
+          options={studios.map((s) => ({ value: s.id, label: s.name }))}
+          selected={studioId}
+          hrefFor={(v) => href({ studio: v })}
+        />
+      </div>
+
+      <div>
+        <h2 className="font-mono text-sm text-muted">
+          {longDate(date)} · {classes.length}{" "}
+          {classes.length === 1 ? "class" : "classes"}
+        </h2>
+
+        {classes.length > 0 ? (
+          <ul className="mt-3">
+            {classes.map((c) => (
+              <ClassCard key={c.id} item={c} studio={studioById.get(c.studioId)!} />
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-6 rounded-2xl bg-surface px-6 py-8">
+            <p className="text-lg">No classes match this day.</p>
+            {nextDate ? (
+              <Link
+                href={href({ date: nextDate })}
+                className="mt-2 inline-block underline decoration-berry underline-offset-4"
+              >
+                See {longDate(nextDate)}
+              </Link>
+            ) : (
+              <p className="mt-2 text-muted">Try another style or studio.</p>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
