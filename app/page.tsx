@@ -47,8 +47,8 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <Link href="/" className="font-script text-4xl leading-none text-forest">
             twirl
           </Link>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
-            Drop-in dance classes · Bay Area
+          <p className="text-xs text-muted">
+            Drop-in dance classes in the Bay Area
           </p>
         </div>
       </header>
@@ -105,7 +105,7 @@ async function Schedule({ searchParams }: { searchParams: Promise<Search> }) {
                           : "border-forest/20 bg-paper text-forest hover:border-forest"
                       }`}
                     >
-                      <span className="text-[10px] uppercase tracking-[0.2em]">
+                      <span className="text-[11px] font-medium">
                         {d === today ? "Today" : weekdayShort(d)}
                       </span>
                       <span className="font-display text-2xl leading-tight">{dayOfMonth(d)}</span>
@@ -147,7 +147,7 @@ async function Schedule({ searchParams }: { searchParams: Promise<Search> }) {
         {groups.length > 0 ? (
           groups.map((g) => (
             <section key={g.name} className="mt-4">
-              <h2 className="font-script text-3xl text-forest">{g.name}</h2>
+              <h2 className="font-display text-xl italic text-forest">{g.name}</h2>
               <ul>
                 {g.items.map((c) => (
                   <ClassRow key={c.id} item={c} studio={studioById.get(c.studioId)!} />
@@ -158,13 +158,13 @@ async function Schedule({ searchParams }: { searchParams: Promise<Search> }) {
         ) : (
           <div className="mt-10 border border-forest/20 bg-paper px-6 py-12 text-center">
             <p className="font-script text-4xl text-forest">No classes</p>
-            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted">
+            <p className="mt-2 text-sm text-muted">
               Nothing matches this day
             </p>
             {nextDate && (
               <Link
                 href={href({ date: nextDate })}
-                className="mt-6 inline-block rounded-full bg-pink px-5 py-2 text-[11px] uppercase tracking-[0.2em] text-forest-deep"
+                className="mt-6 inline-block rounded-full bg-pink px-5 py-2 text-sm text-forest-deep"
               >
                 See {longDate(nextDate)} →
               </Link>
@@ -192,7 +192,7 @@ function Pills({
 }) {
   return (
     <div className="-mx-6 flex items-center gap-1 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-      <span className="mr-1 shrink-0 font-script text-xl text-forest">{label}</span>
+      <span className="mr-1.5 shrink-0 text-xs font-medium text-forest">{label}</span>
       {[{ value: "", label: "All" }, ...items].map((o) => {
         const active = o.value ? o.value === selected : !selected;
         return (
@@ -201,7 +201,7 @@ function Pills({
             href={hrefFor(o.value || undefined)}
             aria-current={active ? "true" : undefined}
             style={active && "color" in o && o.color ? { background: o.color } : undefined}
-            className={`shrink-0 rounded-full border px-2.5 py-1 uppercase tracking-[0.12em] transition-colors ${
+            className={`shrink-0 rounded-full border px-3 py-1 text-xs transition-colors ${
               active
                 ? "border-forest/40 bg-pink text-forest-deep"
                 : "border-transparent text-muted hover:text-forest"

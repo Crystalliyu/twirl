@@ -16,15 +16,15 @@ export default function ClassRow({
       {/* When */}
       <div className="leading-none">
         <p className="font-display text-3xl text-forest">{time}</p>
-        <p className="mt-1 text-[11px] uppercase tracking-[0.15em] text-muted">
-          {ampm} · {item.durationMin}m
+        <p className="mt-1 text-xs text-muted">
+          {ampm.toLowerCase()} · {item.durationMin} min
         </p>
       </div>
 
       {/* What */}
       <div className="min-w-0">
-        <h3 className="font-display text-lg leading-snug text-ink">{item.title}</h3>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+        <h3 className="text-base font-medium leading-snug text-ink">{item.title}</h3>
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
           {item.styles.map((s) => (
             <span
               key={s}
@@ -46,8 +46,8 @@ export default function ClassRow({
       </div>
 
       {/* Where */}
-      <p className="col-start-2 text-xs leading-snug md:col-start-auto">
-        <span className="block text-ink">{studio.name}</span>
+      <p className="col-start-2 text-sm leading-snug md:col-start-auto">
+        <span className="block font-medium text-ink">{studio.name}</span>
         <span className="text-muted">{studio.city}</span>
       </p>
 
@@ -56,7 +56,7 @@ export default function ClassRow({
         href={studio.bookingUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="col-start-2 w-fit rounded-full bg-pink px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-forest-deep transition-colors hover:bg-forest hover:text-paper md:col-start-auto"
+        className="col-start-2 w-fit rounded-full bg-pink px-4 py-1.5 text-sm font-medium text-forest-deep transition-colors hover:bg-forest hover:text-paper md:col-start-auto"
       >
         Book
       </a>

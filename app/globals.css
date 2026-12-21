@@ -35,13 +35,13 @@
   --color-muted: var(--muted);
   --font-display: var(--font-bodoni);
   --font-script: var(--font-pinyon);
-  --font-mono: var(--font-courier);
+  --font-sans: var(--font-geist);
 }
 
 body {
   background: var(--cream);
   color: var(--ink);
-  font-family: var(--font-courier), "Courier New", monospace;
+  font-family: var(--font-geist), system-ui, sans-serif;
 }
 
 a:focus-visible,

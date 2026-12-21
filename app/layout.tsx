@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Courier_Prime, Pinyon_Script } from "next/font/google";
+import { Bodoni_Moda, Geist, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
@@ -13,10 +13,9 @@ const pinyon = Pinyon_Script({
   weight: "400",
 });
 
-const courier = Courier_Prime({
-  variable: "--font-courier",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -28,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${pinyon.variable} ${courier.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${pinyon.variable} ${geist.variable} h-full antialiased`}
     >
       {/* Browser extensions such as Grammarly add attributes to <body>
           before React loads; this silences that one harmless mismatch. */}
